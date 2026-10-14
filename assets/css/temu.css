@@ -1,0 +1,246 @@
+/*
+ * Todo a Crochet — página "Ofertas Temu" (fase 1).
+ * Hoja aislada: todas las reglas viven bajo clases `.temu-*` y reutilizan
+ * las custom properties de Mercury (--color, --dark, --light, --lighter,
+ * --gray-1, --gray-2, --white, --border-radius, --body-font, --heading-font).
+ * Sin posicionamientos fijos ni z-index: no interfiere con los banners AdSense.
+ * Nota de contraste: el rosa primario (#FF80AB) sobre blanco no llega a AA
+ * para texto, por eso el CTA usa texto oscuro sobre fondo rosa.
+ */
+
+/* Aviso de afiliación (arriba de la rejilla y cierre al pie) */
+.temu-notice {
+    margin: 1.6rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--lighter, #f5f5f5);
+    border-left: 4px solid var(--color, #ff80ab);
+    border-radius: var(--border-radius, 3px);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.temu-notice p {
+    margin: 0;
+}
+
+.temu-notice a {
+    text-decoration: underline;
+}
+
+/* Variante para la sección de regalos RD$0 (solo usuarios nuevos en Temu) */
+.temu-notice--gift {
+    background: #fff8e6;
+    border-left-color: #c98a04;
+}
+
+/* Rejilla de productos: autofill según el ancho real del contenedor
+   (auto-fit colapsa las pistas vacías y estira las tarjetas, así nunca
+   queda una columna en blanco aunque la sección tenga 2 productos).
+   1 col en móvil, 2-3 col a medida que el contenedor lo permite. */
+.temu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.2rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Tarjeta */
+.temu-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background: var(--white, #fff);
+    border: 1px solid var(--light, #d5d5d5);
+    border-radius: var(--border-radius, 3px);
+    overflow: hidden;
+}
+
+.temu-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--lighter, #f5f5f5);
+    overflow: hidden;
+}
+
+.temu-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Marcador de posición hasta subir la foto real del producto */
+.temu-card__media--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 128, 171, 0.25), var(--lighter, #f5f5f5));
+    color: var(--gray-1, #686868);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 1rem;
+}
+
+.temu-badge {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--color, #ff80ab);
+    color: var(--dark, #111);
+    border-radius: var(--border-radius, 3px);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.temu-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem 1.2rem;
+    flex: 1;
+}
+
+.temu-card__title {
+    margin: 0;
+    font-family: var(--heading-font, serif);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: var(--headings-color, #111);
+}
+
+.temu-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.temu-price__now {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark, #111);
+}
+
+.temu-price__old {
+    font-size: 0.85rem;
+    color: var(--gray-2, #888);
+    text-decoration: line-through;
+}
+
+.temu-card__note {
+    margin: 0;
+    font-size: 0.85rem;
+    flex: 1;
+}
+
+.temu-meta {
+    margin: 0;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--gray-1, #686868);
+}
+
+/* CTA: texto oscuro sobre rosa para contraste AA (al hover, como .btn del tema) */
+.temu-cta {
+    display: block;
+    margin-top: 0.4rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--color, #ff80ab);
+    border: 1px solid var(--color, #ff80ab);
+    border-radius: var(--border-radius, 3px);
+    color: var(--dark, #111);
+    font-family: var(--body-font, sans-serif);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.12s linear, color 0.12s linear;
+}
+
+.temu-cta:hover,
+.temu-cta:focus {
+    background: var(--dark, #111);
+    border-color: var(--dark, #111);
+    color: var(--white, #fff);
+    text-decoration: none;
+}
+
+.temu-aff {
+    margin: 0;
+    font-size: 0.72rem;
+    text-align: center;
+    color: var(--gray-1, #686868);
+}
+
+/* Landing de la tienda: imagen promocional y CTA principal grande */
+.temu-hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius, 3px);
+}
+
+.temu-cta--big {
+    padding: 1.1rem 1.4rem;
+    font-size: 0.85rem;
+}
+
+.temu-list {
+    margin-top: 1rem;
+}
+
+.temu-list li {
+    margin-bottom: 0.4rem;
+}
+
+/* Guía de compra y FAQ */
+.temu-guide {
+    margin-top: 2.5rem;
+}
+
+.temu-faq {
+    margin-top: 2rem;
+}
+
+.temu-faq details {
+    border-top: 1px solid var(--light, #d5d5d5);
+    padding: 0.8rem 0;
+}
+
+.temu-faq details:last-of-type {
+    border-bottom: 1px solid var(--light, #d5d5d5);
+}
+
+.temu-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.temu-faq details p {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+}
+
+.temu-updated {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--gray-1, #686868);
+}
+
+/* Secciones filtrables: las píldoras usan las clases nativas del Home
+   (.filter / .filter__button-group / .filter__item), así que heredan su
+   estilo y posición exactos. El JS las oculta con el atributo hidden. */
+.temu-section[hidden] {
+    display: none;
+}
